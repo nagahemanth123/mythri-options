@@ -706,11 +706,11 @@ function renderFilters(){
   const cnt = f => PLOTS.filter(p => matches(p, f)).length;
   const noun = F.avail ? 'available' : 'plots';
   $('#optSize').innerHTML = SIZES.map(s => { const c = cnt({ ...F, size:s.k });
-    return `<button type="button" class="opt" data-size="${s.k}" aria-pressed="${F.size === s.k}"><b>${s.t}</b><small>${c} ${noun}</small></button>`; }).join('');
+    return `<button type="button" class="opt" data-size="${s.k}" aria-pressed="${F.size === s.k}"><b>${s.t}</b><small>${s.k === 'any' && !F.avail ? 'All plots' : c + ' ' + noun}</small></button>`; }).join('');
   $('#faceSet').hidden = !FACING_ON;
   $('#fnote').hidden = !(FACING_ON && FACING_NOTE_ON);
   if (FACING_ON) $('#optFace').innerHTML = FACES.map(k => { const c = cnt({ ...F, face:k });
-    return `<button type="button" class="opt" data-face="${k}" aria-pressed="${F.face === k}"><b>${k === 'any' ? 'Any' : k}</b><small>${c} ${noun}</small></button>`; }).join('');
+    return `<button type="button" class="opt" data-face="${k}" aria-pressed="${F.face === k}"><b>${k === 'any' ? 'Any' : k}</b><small>${k === 'any' && !F.avail && F.size === 'any' ? 'All plots' : c + ' ' + noun}</small></button>`; }).join('');
   $('#availOnly').checked = F.avail;
   const m = PLOTS.filter(p => matches(p)), on = filterOn();
   const line = m.length ? `${m.length} ${m.length === 1 ? 'plot matches' : 'plots match'}` : 'No plots match right now. Try another size or facing, or ask us on WhatsApp.';
@@ -720,7 +720,7 @@ function renderFilters(){
   const fc = (F.size !== 'any') + (FACING_ON && F.face !== 'any') + F.avail;
   $('#fbtn').classList.toggle('on', fc > 0); $('#fcount').textContent = fc;
   $('#matchChip').classList.toggle('on', on);
-  $('#matchTxt').innerHTML = m.length ? `<b>${m.length}</b>&nbsp;${m.length === 1 ? 'plot matches' : 'plots match'}` : 'No plots match right now. Try another size or facing, or ask us on WhatsApp.';
+  $('#matchTxt').innerHTML = !on ? '' : m.length ? `<b>${m.length}</b>&nbsp;${m.length === 1 ? 'plot matches' : 'plots match'}` : 'No plots match right now. Try another size or facing, or ask us on WhatsApp.';
   // desktop list
   const rows = (on ? m : PLOTS).slice().sort((a, b) => parseFloat(a.no) - parseFloat(b.no) || a.no.localeCompare(b.no));
   $('#list').innerHTML = rows.map(p => { const s = statusOf(p.no);

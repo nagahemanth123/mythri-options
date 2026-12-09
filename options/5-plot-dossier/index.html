@@ -763,7 +763,7 @@ function paintFilters(avail){
 }
 function paintIndex(){
   const list = PLOTS.filter(p => !anyFilter() || matches(p)).sort((a, b) => sortKey(a.no) - sortKey(b.no));
-  $('#ixCount').textContent = anyFilter() ? `${list.length} matching` : `${list.length} plots`;
+  $('#ixCount').textContent = anyFilter() ? `${list.length} matching` : 'All plots';
   const ul = $('#ix'); ul.innerHTML = '';
   if (!list.length){ ul.innerHTML = '<li class="ix-empty">No plots match right now. Try another size or facing, or ask us on WhatsApp.</li>'; return; }
   const frag = document.createDocumentFragment();
@@ -806,7 +806,7 @@ function drawDetail(p){
   el('path', { d:P, fill, stroke:'#2A1438', 'stroke-width':2, 'stroke-linejoin':'round', 'vector-effect':'non-scaling-stroke' }, svg);
   const t = el('text', { x:p.c[0], y:p.c[1], 'font-family':'Cinzel', 'font-weight':700, 'font-size':fs * 1.25, fill: s === 'sold' ? '#8E2C2C' : '#2A1438', 'text-anchor':'middle', 'dominant-baseline':'central' }, svg); t.textContent = p.no;
   // north arrow in the drawing's frame (same transform as the plan)
-  const ng = el('g', { transform:`translate(${cx + w/2 - w*.075} ${cy - h/2 + h*.15}) rotate(${NORTH_DEG.toFixed(2)}) scale(${w / 560})` }, svg);
+  const ng = el('g', { transform:`translate(${cx + w/2 - w*.12} ${cy - h/2 + h*.15}) rotate(${NORTH_DEG.toFixed(2)}) scale(${w / 560})` }, svg);
   el('path', { d:'M0 -44 L9 14 L0 6 L-9 14Z', fill:'#3B1E4E' }, ng);
   el('path', { d:'M0 -44 L9 14 L0 6Z', fill:'#C9A04A' }, ng);
   const nt = el('text', { y:-54, transform:`rotate(${(-NORTH_DEG).toFixed(2)} 0 -54)`, 'text-anchor':'middle', 'font-family':'Cinzel', 'font-weight':700, 'font-size':22, fill:'#3B1E4E' }, ng); nt.textContent = 'N';
