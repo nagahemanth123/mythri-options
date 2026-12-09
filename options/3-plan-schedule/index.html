@@ -624,8 +624,8 @@ let toastT; function toast(t){ const e = $('#toast'); e.textContent = t; e.class
 /* ---------- geometry: the current look's rotation (-13 deg about 380,850) ---------- */
 const RA = -13 * Math.PI / 180, RC = Math.cos(RA), RS = Math.sin(RA);
 const rot = ([x, y]) => { const dx = x - 380, dy = y - 850; return [380 + dx * RC - dy * RS, 850 + dx * RS + dy * RC]; };
-// True north = 121.1deg cw from raw image-up. Pass that vector through the same transform to get the arrow.
-const NORTH_DEG = (() => { const a = rot([380, 850]), b = rot([380 + 0.8573, 850 + 0.5150]); return Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI; })();
+// True north = 87.3deg (satellite fit) cw from raw image-up. Pass that vector through the same transform to get the arrow.
+const NORTH_DEG = (() => { const a = rot([380, 850]), b = rot([380 + 0.9989, 850 - 0.0471]); return Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI; })();
 
 /* ---------- map ---------- */
 const svg = $('#map'); const G = {}; let ring, ringIn, pz;

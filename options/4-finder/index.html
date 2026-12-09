@@ -547,8 +547,8 @@ function buildMap(D){
   el('path', { d:`M${gx-s} ${gy+s*.2} L${gx-s} ${gy-s*.5} Q${gx} ${gy-s*1.3} ${gx+s} ${gy-s*.5} L${gx+s} ${gy+s*.2}`, fill:'none', stroke:'#C9A04A', 'stroke-width':5, 'stroke-linecap':'round' }, svg);
   el('path', { d:`M${gx-4} ${gy+8} L${gx-22} ${gy+86}`, stroke:'#3B1E4E', 'stroke-width':.8, 'stroke-opacity':.6 }, svg);
   const gt = el('text', { x:gx-26, y:gy+104, 'font-family':'Cinzel', 'font-weight':600, 'font-size':13, fill:'#3B1E4E', 'letter-spacing':2.2, 'text-anchor':'end' }, svg); gt.textContent = 'ENTRANCE ARCH';
-  // compass: true north = 121.1deg cw from raw image-up, passed through the same rotation
-  const nv = rotV([0.8573, 0.5150]); const ang = Math.atan2(nv[0], -nv[1]) * 180 / Math.PI;
+  // compass: true north = 87.3deg (satellite fit) cw from raw image-up, passed through the same rotation
+  const nv = rotV([0.9989, -0.0471]); const ang = Math.atan2(nv[0], -nv[1]) * 180 / Math.PI;
   const cg = el('g', { transform:`translate(78 1512) rotate(${ang.toFixed(2)})`, 'aria-label':'North', role:'img' }, svg);
   el('circle', { r:40, fill:'#F4ECDD', stroke:'#C9A04A', 'stroke-width':1.2 }, cg); el('circle', { r:32, fill:'none', stroke:'#C9A04A', 'stroke-width':.6 }, cg);
   el('path', { d:'M0 -48 L7 0 L0 48 L-7 0Z', fill:'#3B1E4E' }, cg); el('path', { d:'M-48 0 L0 7 L48 0 L0 -7Z', fill:'#C9A04A' }, cg); el('path', { d:'M0 -48 L7 0 L0 0Z', fill:'#C9A04A' }, cg);

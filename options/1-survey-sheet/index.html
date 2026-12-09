@@ -571,8 +571,8 @@ function build(){
   const gl = el('text', { x: lx.toFixed(1), y: ly.toFixed(1), 'font-family': 'Cinzel', 'font-weight': 700, 'font-size': 13, fill: '#3B1E4E', 'letter-spacing': 2.5, 'text-anchor': best.nx < -0.2 ? 'end' : best.nx > 0.2 ? 'start' : 'middle', 'dominant-baseline': 'central' }, svg);
   gl.textContent = 'ENTRANCE ARCH';
 
-  // compass: true north = 121.1deg clockwise from raw image-up, passed through the same transform
-  const o = T([380, 850]), u = T([380 + 0.8573, 850 + 0.5150]); const north = Math.atan2(u[0]-o[0], -(u[1]-o[1])) * 180 / Math.PI;
+  // compass: true north = 87.3deg (satellite fit) clockwise from raw image-up, passed through the same transform
+  const o = T([380, 850]), u = T([380 + 0.9989, 850 - 0.0471]); const north = Math.atan2(u[0]-o[0], -(u[1]-o[1])) * 180 / Math.PI;
   const CP = MODE === 'land' ? [-290, 700] : [78, 1500];
   const cg = el('g', { transform: `translate(${CP[0].toFixed(1)} ${CP[1].toFixed(1)})` }, svg);
   el('circle', { r: 46, fill: '#F1E7D4', stroke: '#C9A04A', 'stroke-width': 1.3 }, cg);

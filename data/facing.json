@@ -1,5 +1,5 @@
 {
- "north_basis": "North from the office layout sheet (WhatsApp scan 9 Dec 2026): its N arrow points 58.9 deg left of page-up; our traced map is that sheet turned 180 deg, so true north = 121.1 deg clockwise from traced image-up. Rows face NE/SW, cross roads SE/NW. Plots 1-6A count the PDTR-RTPP road frontage. Computed - Vinod Reddy to verify.",
+ "north_basis": "North from the satellite fit (9 Dec 2026): the traced plan was matched to the built CC road grid on north-up Apple satellite imagery; true north = 87.3 deg clockwise from traced image-up (data/frame.js). The long avenue runs WNW-ESE, cross roads run NNE-SSW. Plots 1-6A count the RTPP-Proddatur road frontage. Computed - Vinod Reddy to verify.",
  "plots": {
   "119A": {
    "facing": "check",
@@ -132,7 +132,7 @@
    "roads": 1
   },
   "108": {
-   "facing": "West & South-East",
+   "facing": "West & South",
    "corner": true,
    "roads": 2
   },
@@ -192,7 +192,7 @@
    "roads": 2
   },
   "77": {
-   "facing": "North-East",
+   "facing": "East",
    "corner": false,
    "roads": 1
   },
@@ -287,12 +287,12 @@
    "roads": 2
   },
   "58": {
-   "facing": "North-East",
+   "facing": "East",
    "corner": false,
    "roads": 1
   },
   "64": {
-   "facing": "South & West",
+   "facing": "South-West & West",
    "corner": true,
    "roads": 2
   },
@@ -327,7 +327,7 @@
    "roads": 1
   },
   "54": {
-   "facing": "North & East",
+   "facing": "North-East & East",
    "corner": true,
    "roads": 2
   },
@@ -412,7 +412,7 @@
    "roads": 1
   },
   "37": {
-   "facing": "North & East",
+   "facing": "North-East & East",
    "corner": true,
    "roads": 2
   },
@@ -602,7 +602,7 @@
    "roads": 1
   },
   "109": {
-   "facing": "East",
+   "facing": "South-East",
    "corner": false,
    "roads": 1
   }

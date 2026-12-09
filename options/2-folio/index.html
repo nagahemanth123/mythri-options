@@ -608,8 +608,8 @@ function buildMap(){
   $('hint').textContent = DESK.matches ? 'Drag to move · click the plan, then scroll to zoom' : 'Pinch to zoom · tap a plot';
 }
 function drawCompass(){
-  // true north = 121.1deg cw from raw image-up, passed through the same transform as the plan
-  const o = XF([380, 850]), u = XF([380 + 0.8573, 850 + 0.5150]); const vx = u[0]-o[0], vy = u[1]-o[1];
+  // true north = 87.3deg (satellite fit) cw from raw image-up, passed through the same transform as the plan
+  const o = XF([380, 850]), u = XF([380 + 0.9989, 850 - 0.0471]); const vx = u[0]-o[0], vy = u[1]-o[1];
   const deg = Math.atan2(vx, -vy) * 180 / Math.PI;
   const c = $('compass'); c.innerHTML = '';
   el('circle', { r:23, fill:'#F4ECDD', 'fill-opacity':.92, stroke:'#C9A04A', 'stroke-width':1.1 }, c);

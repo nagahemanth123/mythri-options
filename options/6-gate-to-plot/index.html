@@ -529,8 +529,8 @@ const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>'
 /* ---------- geometry: same −13° turn as the current look ---------- */
 const RA = -13 * Math.PI / 180, RC = Math.cos(RA), RS = Math.sin(RA);
 const rot = ([x, y]) => { const dx = x - 380, dy = y - 850; return [380 + dx*RC - dy*RS, 850 + dx*RS + dy*RC]; };
-// true north = 121.1deg cw from raw up, passed through the same transform
-const N0 = rot([380 + 0.8573, 850 + 0.5150]), C0 = rot([380, 850]);
+// true north = 87.3deg (satellite fit) cw from raw up, passed through the same transform
+const N0 = rot([380 + 0.9989, 850 - 0.0471]), C0 = rot([380, 850]);
 const NORTH_DEG = Math.atan2(N0[0] - C0[0], -(N0[1] - C0[1])) * 180 / Math.PI;
 
 let PLOTS = [], BY = {}, FACE = {}, ST = {}, G = {};
